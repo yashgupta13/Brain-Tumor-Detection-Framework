@@ -1,0 +1,32 @@
+[OK ] .gitignore ignores: __pycache__/foo.pyc
+[OK ] .gitignore ignores: .venv/bin/activate
+[OK ] .gitignore ignores: frontend/node_modules/react/package.json
+[OK ] .gitignore ignores: frontend/dist/index.html
+[OK ] .gitignore ignores: frontend/.vite/deps.json
+[OK ] .gitignore ignores: unet_segmentation.pth
+[OK ] .gitignore ignores: severity_classifier.pt
+[OK ] .gitignore ignores: severity_cutoffs.json
+[OK ] .gitignore ignores: data/scan.npy
+[OK ] .gitignore ignores: .kaggle/settings.json
+[OK ] .gitignore ignores: verify_stub_contract.txt
+[OK ] .gitignore ignores: foo.log
+[OK ] .gitignore ignores: .DS_Store
+[OK ] .gitignore ignores: .idea/workspace.xml
+[OK ] .gitignore ignores: tests/.pytest_cache/CACHEDIR.TAG
+[OK ] .gitignore does NOT ignore: fastapi_app.py
+[OK ] .gitignore does NOT ignore: stub_app.py
+[OK ] .gitignore does NOT ignore: requirements.txt
+[OK ] .gitignore does NOT ignore: src/main.py
+[OK ] .gitignore does NOT ignore: src/models.py
+[OK ] .gitignore does NOT ignore: frontend/src/App.jsx
+[OK ] .gitignore does NOT ignore: frontend/package.json
+[OK ] .gitignore does NOT ignore: frontend/vite.config.js
+[OK ] .gitignore does NOT ignore: frontend/.gitignore
+[OK ] .gitignore does NOT ignore: ibm-project__1_.ipynb
+[OK ] .gitignore does NOT ignore: layout.pt.example
+[OK ] .gitignore exists and is non-empty
+[OK ] stub live GET /health -> 200 & healthy
+[OK ] stub live POST /predict -> 200 & exact schema
+[OK ] stub live POST /predict (non-image) -> 400
+
+RESULT: ALL CHECKS PASSED

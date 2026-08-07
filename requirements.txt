@@ -1,0 +1,19 @@
+# Core ML / data
+torch>=2.0
+numpy
+nibabel
+opencv-python
+scikit-learn
+matplotlib
+seaborn
+Pillow
+
+# Dataset download
+kagglehub
+
+# Inference API (HTTP server)
+fastapi
+uvicorn
+
+# Web UI
+gradio

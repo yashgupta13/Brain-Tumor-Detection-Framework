@@ -1,0 +1,131 @@
+# =====================================================================
+# Brain Tumor Severity — project-wide .gitignore
+#
+# Covers: Python/ML (torch, numpy, opencv, kagglehub datasets), the
+# FastAPI backend(s), the React + Vite frontend, local virtualenvs,
+# model artifacts, and platform/editor cruft.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Testing / coverage / tooling ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.coverage
+.coverage.*
+.hypothesis/
+htmlcov/
+.tox/
+.nox/
+.coverage.xml
+coverage.xml
+
+# --- Notebooks sometimes leave cross-save copies around (keep the .ipynb,
+#     but ignore common junk kernels create) ---
+.ipynb_checkpoints/
+~$*.ipynb
+
+
+# ---------------------------------------------------------------------
+# Virtual environments / interpreters
+# ---------------------------------------------------------------------
+.env
+.venv
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+pythonenv*
+
+
+# ---------------------------------------------------------------------
+# ML artifacts — trained weights, cutoffs, and downloaded data are too
+# large / environment-specific to commit. Re-derive or re-download.
+# ---------------------------------------------------------------------
+# Model weights
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+*.hdf5
+
+# Severity cutoffs / calibration jsons produced at train time
+severity_cutoffs.json
+
+# kagglehub dataset cache and any locally extracted image data
+.kaggle/
+data/
+datasets/
+dataset/
+*.npz
+*.npy
+
+# ---------------------------------------------------------------------
+# Frontend (React + Vite) — mirrors frontend/.gitignore, kept here so a
+# fresh clone is clean even before the subdir ignore is consulted.
+# ---------------------------------------------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ---------------------------------------------------------------------
+# Generated / session-scoped files (this working tree only)
+# ---------------------------------------------------------------------
+# Ad-hoc verification outputs produced in this session.
+verify_stub_contract.txt
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------------
+# OS / editor / IDE
+# ---------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor dirs / swap files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.~lock.*

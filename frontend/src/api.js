@@ -23,6 +23,9 @@ const API_BASE = import.meta.env.VITE_API_BASE || ''
 
 /**
  * POST an image (File or Blob) to `/predict`.
+ * Resolves with Prediction; rejects with Error carrying a `status` or
+ * `network` flag so the UI can distinguish client vs server vs transport
+ * failures.
  * @param {File|Blob} imageFile
  * @returns {Promise<Prediction>}
  */
@@ -30,10 +33,17 @@ export async function predictImage(imageFile) {
   const form = new FormData()
   form.append('file', imageFile, imageFile.name || 'image.png')
 
-  const res = await fetch(`${API_BASE}/predict`, {
-    method: 'POST',
-    body: form,
-  })
+  let res
+  try {
+    res = await fetch(`${API_BASE}/predict`, {
+      method: 'POST',
+      body: form,
+    })
+  } catch {
+    const err = new Error('Could not reach the backend. Is it running?')
+    err.network = true
+    throw err
+  }
 
   if (!res.ok) {
     let detail = `HTTP ${res.status}`
@@ -43,7 +53,9 @@ export async function predictImage(imageFile) {
     } catch {
       /* not JSON */
     }
-    throw new Error(detail)
+    const err = new Error(detail)
+    err.status = res.status
+    throw err
   }
 
   return res.json()

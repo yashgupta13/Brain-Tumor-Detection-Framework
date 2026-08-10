@@ -70,10 +70,32 @@ frontend/
 ├── package.json
 └── src/
     ├── main.jsx        # React entry
-    ├── App.jsx         # upload form + results panel
+    ├── App.jsx         # upload form + results panel + session history
     ├── api.js          # fetch client for /predict & /health
-    └── index.css       # minimal styling
+    └── index.css       # styling (light + dark themes)
 ```
+
+## Features
+
+- **Drag-and-drop upload** — drop an MRI anywhere on the dropzone, or
+  click/`Enter` to browse. Keyboard-accessible (`role=button`, `tabIndex`).
+- **Client-side validation** — rejects non-PNG/JPEG files and files over
+  10 MB before any request is sent.
+- **Preview** — the selected image is rendered inline with its filename.
+- **Results panel** — tumor area %, segmentation & classifier severity,
+  classifier confidence, and per-class probability bars color-coded by
+  severity (`No Tumor`→green … `Very Serious`→red).
+- **Findings are stable** — severity bars use a fixed class order, so layout
+  doesn't shift with backend dict key order.
+- **Session history** — each analysis is appended to a list; click an entry
+  to re-open its results.
+- **Backend health badge** — live `checkHealth()` probe shown in the header;
+  the Analyze button is disabled while the backend is offline.
+- **Dark / light themes** — follows `prefers-color-scheme` on load, with a
+  manual toggle in the header.
+- **Loading & error states** — animated spinner while running inference;
+  backend `detail` messages are surfaced to the user; transport failures are
+  reported distinctly.
 
 ## Notes
 
@@ -81,5 +103,6 @@ frontend/
   disclaimer).
 - No image overlay/mask is shown because the backend returns only text metrics
   (it does not return a segmented mask image in the response).
-- Severity bars use a fixed class order (`No Tumor → Very Serious`) so the
-  layout is stable regardless of dictionary key order from the backend.
+- The API contract is unchanged from `fastapi_app.py`; `api.js` only adds
+  clearer error classification (client validation vs HTTP status vs network
+  failure).

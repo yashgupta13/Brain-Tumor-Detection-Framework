@@ -1,15 +1,15 @@
 /**
- * api.js — thin client for the FastAPI inference service (fastapi_app.py).
+ * api.js — thin client for the FastAPI inference service.
  *
- * In the Vite dev server, `vite.config.js` proxies /predict, /health, /docs
- * to http://127.0.0.1:8000, so calls here are same-origin and avoid CORS.
+ * Local dev: leave VITE_API_BASE unset so `vite.config.js` proxies /predict
+ * and /health to http://127.0.0.1:8080 (same-origin, no CORS).
  *
- * For a production build served separately, set VITE_API_BASE to the backend
- * origin, e.g. https://your-host.example.com.
+ * Vercel / production: set VITE_API_BASE to your deployed backend origin,
+ * e.g. https://your-backend.vercel.app (trailing slashes are stripped).
  */
 
-// Resolve the backend base:
-const API_BASE = import.meta.env.VITE_API_BASE || ''
+// Resolve and normalize the backend base URL (no trailing slash).
+const API_BASE = (import.meta.env.VITE_API_BASE || '').trim().replace(/\/+$/, '')
 
 /**
  * Shape of the `/predict` response (matches fastapi_app.PredictionResponse).

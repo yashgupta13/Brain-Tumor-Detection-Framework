@@ -121,7 +121,6 @@ pnpm-debug.log*
 Thumbs.db
 ehthumbs.db
 Desktop.ini
-
 # Editor dirs / swap files
 .idea/
 .vscode/

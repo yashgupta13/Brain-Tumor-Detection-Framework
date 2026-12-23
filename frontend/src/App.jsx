@@ -12,7 +12,7 @@ const SEVERITY_ORDER = [
 ]
 
 const ACCEPTED_MIME = ['image/png', 'image/jpeg', 'image/jpg']
-const MAX_SIZE_MB = 10
+const MAX_SIZE_MB = 4 // Kept under Vercel's 4.5 MB serverless request body limit
 const MAX_SIZE_BYTES = MAX_SIZE_MB * 1024 * 1024
 
 export default function App() {
@@ -254,7 +254,6 @@ export default function App() {
         {history.length > 0 && (
           <HistoryPanel history={history} onSelect={(r) => setResult(r)} />
         )}
-        <AboutModel />
       </main>
     </div>
   )
@@ -289,49 +288,6 @@ function ResultPanel({ data, themeColor }) {
       <ProbabilityBars probs={data.class_probabilities} />
 
       <p className="disclaimer">Research demo only — not a diagnostic tool.</p>
-    </section>
-  )
-}
-
-function AboutModel() {
-  return (
-    <section className="about-model" aria-label="About the model">
-      <h3 className="about-title">About the Model</h3>
-      <div className="about-grid">
-        <div className="about-card">
-          <h4>🧠 U-Net Segmentation</h4>
-          <p>A custom U-Net architecture (base 32 channels) trained with combined Dice + BCE loss for pixel-level tumor segmentation on BraTS 2020 FLAIR MRI slices.</p>
-          <ul className="about-stats">
-            <li><strong>Dice Coefficient:</strong> 0.703</li>
-            <li><strong>IoU (Jaccard):</strong> 0.628</li>
-            <li><strong>Sensitivity:</strong> 0.847</li>
-            <li><strong>Specificity:</strong> 0.996</li>
-          </ul>
-        </div>
-        <div className="about-card">
-          <h4>📊 Severity Classification</h4>
-          <p>A custom CNN (SeverityCNN) classifying tumor burden into 5 clinical stages using inverse-frequency weighting for balanced training.</p>
-          <ul className="about-stats">
-            <li><strong>Accuracy:</strong> 0.656</li>
-            <li><strong>Precision (macro):</strong> 0.665</li>
-            <li><strong>Recall (macro):</strong> 0.655</li>
-            <li><strong>F1-Score (macro):</strong> 0.657</li>
-          </ul>
-        </div>
-      </div>
-      <div className="about-severity">
-        <h4>Severity Stages</h4>
-        <div className="severity-badges">
-          {SEVERITY_ORDER.map(({ name, color }) => (
-            <span key={name} className="severity-badge" style={{ background: color }}>
-              {name}
-            </span>
-          ))}
-        </div>
-        <p className="about-disclaimer">
-          ⚠️ <strong>Disclaimer:</strong> This project is for research and educational purposes only. It is not a certified medical device and should not be used for real clinical diagnosis or decision-making without proper validation, regulatory approval, and medical oversight.
-        </p>
-      </div>
     </section>
   )
 }

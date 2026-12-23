@@ -4,12 +4,19 @@
  * Local dev: leave VITE_API_BASE unset so `vite.config.js` proxies /predict
  * and /health to http://127.0.0.1:8080 (same-origin, no CORS).
  *
- * Vercel / production: set VITE_API_BASE to your deployed backend origin,
- * e.g. https://your-backend.vercel.app (trailing slashes are stripped).
+ * Vercel / production: defaults to the deployed Vercel backend below, or
+ * override via VITE_API_BASE (trailing slashes are stripped).
  */
 
+const DEFAULT_PROD_API_BASE = 'https://brain-tumor-detection-framework-ypj.vercel.app'
+
 // Resolve and normalize the backend base URL (no trailing slash).
-const API_BASE = (import.meta.env.VITE_API_BASE || '').trim().replace(/\/+$/, '')
+const API_BASE = (
+  import.meta.env.VITE_API_BASE ||
+  (import.meta.env.DEV ? '' : DEFAULT_PROD_API_BASE)
+)
+  .trim()
+  .replace(/\/+$/, '')
 
 /**
  * Shape of the `/predict` response (matches fastapi_app.PredictionResponse).
